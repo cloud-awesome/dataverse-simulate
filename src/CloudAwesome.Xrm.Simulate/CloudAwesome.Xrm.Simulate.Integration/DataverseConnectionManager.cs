@@ -35,8 +35,9 @@ public class DataverseConnectionManager
         _configuration = new ConfigurationBuilder()
             .AddJsonFile(path, optional: false, reloadOnChange: true)
             .Build();
-        
-        _serviceClient = new ServiceClient(_configuration.GetConnectionString("default"));
+
+        var connectionString = _configuration.GetConnectionString("default");
+        _serviceClient = new ServiceClient(connectionString);
 
         return _serviceClient;
     }
